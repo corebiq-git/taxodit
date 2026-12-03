@@ -1,0 +1,185 @@
+/* Base & Typography */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #e2e8f0;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-color: #09090a;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'Roboto Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile-First Android Frame on Desktop */
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  background-color: #f0f4f9;
+  color: #1f1f1f;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark .app-shell {
+  background-color: #131314;
+  color: #e3e3e3;
+}
+
+@media (min-width: 500px) {
+  .app-shell {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+  }
+  .dark .app-shell {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* Hero Card 2: 4-Color Google Rainbow Gradient Border */
+.rainbow-border-wrap {
+  background: linear-gradient(135deg, #ea4335 0%, #fbbc04 33%, #34a853 66%, #4285f4 100%);
+  padding: 2px;
+  border-radius: 26px;
+}
+
+/* 4-Color Google Avatar Ring */
+.avatar-google-ring {
+  background: conic-gradient(from 45deg, #4285f4 0deg 90deg, #34a853 90deg 180deg, #fbbc04 180deg 270deg, #ea4335 270deg 360deg);
+  padding: 2.5px;
+  border-radius: 9999px;
+}
+
+/* Hide Scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Drawer & Modal Transitions */
+.drawer-backdrop {
+  transition: opacity 0.25s ease;
+}
+.drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1);
+}
+.sheet-panel {
+  transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Material 3 Active Nav Pill */
+.nav-pill-active {
+  background-color: #c2e7ff;
+  color: #001d35;
+}
+.dark .nav-pill-active {
+  background-color: #004a77;
+  color: #c2e7ff;
+}
+
+.route-link-active {
+  color: #1a73e8;
+}
+.dark .route-link-active {
+  color: #8ab4f8;
+}
+
+@media (min-width: 500px) {
+  .app-shell {
+    max-width: 1100px;
+  }
+  .app-shell > header,
+  .app-shell > main {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .app-shell > main > section {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.client-action-button {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e0e3e7;
+  border-radius: 9999px;
+  background: #fff;
+  color: #444746;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.client-action-button:hover {
+  background: #f0f4f9;
+  transform: translateY(-1px);
+}
+
+.client-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.client-action-whatsapp {
+  color: #128c4a;
+}
+
+.dark .client-action-button {
+  border-color: #444746;
+  background: #1e1f20;
+  color: #e3e3e3;
+}
+
+.dark .client-action-button:hover {
+  background: #333537;
+}
+
+.dark .client-action-whatsapp {
+  color: #81c995;
+}
+
+.compliance-filing-card {
+  box-shadow: 0 1px 3px rgba(31, 31, 31, 0.04), 0 4px 12px rgba(31, 31, 31, 0.025);
+}
+
+.compliance-filing-card:hover {
+  border-color: #cdd5df;
+  box-shadow: 0 8px 22px rgba(31, 41, 55, 0.08);
+  transform: translateY(-1px);
+}
+
+.dark .compliance-filing-card {
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
+}
+
+.dark .compliance-filing-card:hover {
+  border-color: #555b61;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compliance-filing-card {
+    transition: none;
+  }
+}

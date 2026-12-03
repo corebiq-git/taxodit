@@ -1,0 +1,193 @@
+.compliance-alert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.compliance-alert-card {
+  min-width: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 1.125rem;
+  background: #fff;
+}
+
+.compliance-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.compliance-alert-title svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+}
+
+.compliance-alert-card > strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.compliance-alert-card > p {
+  margin: 0.15rem 0 0;
+  font-size: 0.68rem;
+  opacity: 0.82;
+}
+
+.compliance-alert--overdue {
+  border-color: rgba(179, 38, 30, 0.18);
+  background: var(--taxodit-danger-surface);
+  color: var(--taxodit-danger);
+}
+
+.compliance-alert--upcoming {
+  border-color: rgba(25, 103, 210, 0.18);
+  background: var(--taxodit-info-surface);
+  color: var(--taxodit-info);
+}
+
+.compliance-alert--clear {
+  border-color: rgba(19, 115, 51, 0.16);
+  background: var(--taxodit-success-surface);
+  color: var(--taxodit-success);
+}
+
+.compliance-alert-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e3e7;
+  border-radius: 1rem;
+  background: #fff;
+  color: #444746;
+  font-size: 0.75rem;
+}
+
+.compliance-alert-note svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: var(--taxodit-info);
+}
+
+.compliance-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.compliance-due-group {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.compliance-due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.compliance-due-alert {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.48rem;
+  border-radius: 9999px;
+  font-size: 0.64rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.compliance-due--overdue,
+.compliance-due--urgent {
+  color: var(--taxodit-danger);
+}
+
+.compliance-due-alert.compliance-due--overdue,
+.compliance-due-alert.compliance-due--urgent {
+  background: var(--taxodit-danger-surface);
+}
+
+.compliance-due--soon {
+  color: var(--taxodit-warning);
+}
+
+.compliance-due-alert.compliance-due--soon {
+  background: var(--taxodit-warning-surface);
+}
+
+.compliance-due--upcoming {
+  color: var(--taxodit-info);
+}
+
+.compliance-due-alert.compliance-due--upcoming {
+  background: var(--taxodit-info-surface);
+}
+
+.compliance-due--complete {
+  color: var(--taxodit-success);
+}
+
+.compliance-due-alert.compliance-due--complete {
+  background: var(--taxodit-success-surface);
+}
+
+.compliance-due--neutral {
+  color: var(--taxodit-neutral);
+}
+
+.compliance-fee {
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.dark .compliance-alert-card,
+.dark .compliance-alert-note {
+  background-color: #1e1f20;
+}
+
+.dark .compliance-alert--overdue {
+  background: var(--taxodit-danger-surface);
+}
+
+.dark .compliance-alert--upcoming {
+  background: var(--taxodit-info-surface);
+}
+
+.dark .compliance-alert--clear {
+  background: var(--taxodit-success-surface);
+}
+
+.dark .compliance-alert-note {
+  border-color: #333537;
+  color: #c4c7c5;
+}
+
+@media (max-width: 380px) {
+  .compliance-alert-grid {
+    gap: 0.5rem;
+  }
+
+  .compliance-alert-card {
+    padding: 0.75rem;
+  }
+
+  .compliance-card-footer {
+    align-items: flex-start;
+  }
+}

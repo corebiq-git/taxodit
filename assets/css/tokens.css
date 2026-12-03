@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --taxodit-danger: #b3261e;
+  --taxodit-danger-surface: #fce8e6;
+  --taxodit-warning: #b06000;
+  --taxodit-warning-surface: #fef7e0;
+  --taxodit-info: #1967d2;
+  --taxodit-info-surface: #e8f0fe;
+  --taxodit-success: #137333;
+  --taxodit-success-surface: #e6f4ea;
+  --taxodit-neutral: #444746;
+  --taxodit-neutral-surface: #f0f4f9;
+}
+
+.dark {
+  color-scheme: dark;
+  --taxodit-danger: #f28b82;
+  --taxodit-danger-surface: rgba(234, 67, 53, 0.16);
+  --taxodit-warning: #fdd663;
+  --taxodit-warning-surface: rgba(251, 188, 4, 0.16);
+  --taxodit-info: #8ab4f8;
+  --taxodit-info-surface: rgba(26, 115, 232, 0.18);
+  --taxodit-success: #81c995;
+  --taxodit-success-surface: rgba(52, 168, 83, 0.16);
+  --taxodit-neutral: #c4c7c5;
+  --taxodit-neutral-surface: #252729;
+}
