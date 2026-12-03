@@ -17,7 +17,7 @@ function renderQuotes() {
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono-num text-[11px] text-[#444746] dark:text-[#c4c7c5]">${q.id}</span>
+                  <span class="record-id font-mono-num text-[11px]">${q.id}</span>
                   <span class="font-mono-num text-[11px] text-[#444746] dark:text-[#c4c7c5]">• ${q.date}</span>
                 </div>
                 <h3 class="font-display text-[16px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] mt-0.5">${q.client}</h3>

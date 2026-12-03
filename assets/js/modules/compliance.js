@@ -181,7 +181,7 @@ function getStatusBadgeClasses(status) {
         return `
         <article class="compliance-filing-card bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[22px] p-4">
           <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
-            <span class="font-mono-num text-[11px] font-medium text-[#444746] dark:text-[#c4c7c5]">${escapeHtml(record.id)}</span>
+            <span class="record-id font-mono-num text-[11px]">${escapeHtml(record.id)}</span>
             <div class="flex flex-wrap items-center justify-end gap-1">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(record.status)}">${escapeHtml(record.status)}</span>
               ${record.paymentStatus ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(record.paymentStatus)}">${escapeHtml(record.paymentStatus)}</span>` : ''}
@@ -278,7 +278,7 @@ function getStatusBadgeClasses(status) {
           return `
           <div onclick="openRequestModal('${r.id}')" class="compliance-filing-card bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[22px] p-4 active:scale-[0.99] transition cursor-pointer">
             <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
-              <span class="font-mono-num text-[11px] font-medium text-[#444746] dark:text-[#c4c7c5]">${r.id}</span>
+              <span class="record-id font-mono-num text-[11px]">${r.id}</span>
               <div class="flex flex-wrap items-center justify-end gap-1">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(r.status)}">${escapeHtml(r.status)}</span>
                 ${r.paymentStatus ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(r.paymentStatus)}">${escapeHtml(r.paymentStatus)}</span>` : ''}
@@ -318,7 +318,7 @@ function getStatusBadgeClasses(status) {
       contentEl.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="font-mono-num text-xs text-[#444746] dark:text-[#c4c7c5]">${r.id}</span>
+            <span class="record-id font-mono-num text-xs">${r.id}</span>
             <h2 class="font-display text-xl font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] mt-0.5">${r.client}</h2>
             <p class="text-sm text-[#444746] dark:text-[#c4c7c5]">${r.service}</p>
           </div>

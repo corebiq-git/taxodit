@@ -25,6 +25,11 @@ h1, h2, h3, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
+.record-id {
+  color: var(--taxodit-info);
+  font-weight: 600;
+}
+
 /* Mobile-First Android Frame on Desktop */
 .app-shell {
   width: 100%;

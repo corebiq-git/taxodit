@@ -34,7 +34,7 @@ function escapeHtml(value) {
       return `
         <article class="bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[22px] p-4">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="font-mono-num text-[11px] font-medium text-[#444746] dark:text-[#c4c7c5]">${escapeHtml(clientReference)}</span>
+            <span class="${isFirestore ? 'record-id' : 'text-[#444746] dark:text-[#c4c7c5]'} font-mono-num text-[11px]">${escapeHtml(clientReference)}</span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(status)}">${escapeHtml(status)}</span>
           </div>
           <h3 class="font-display text-[16px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] leading-snug">${escapeHtml(client.name)}</h3>
