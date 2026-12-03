@@ -153,7 +153,7 @@
       }
     ];
 
-    const STATUS_LIST = ['All', 'New', 'Quoted', 'Paid', 'In Progress', 'Filed'];
+    const STATUS_LIST = ['All', 'Filed', 'Pending', 'Due', 'Upcoming', 'Paid', 'Not Paid', 'Working'];
     const DEFAULT_INTEGRATIONS = {
       mainSheetUrl: 'https://docs.google.com/spreadsheets/d/1sRbIZ1dx-4Neat36j8biKbci1qnxnB4rPGcEtDF7aaE/edit?usp=sharing',
       clientsSheetUrl: 'https://docs.google.com/spreadsheets/d/1yytNeAMVHI_PMHjBo599g0VTtSKckFnpS6Fqexce_XY/edit?usp=sharing',

@@ -65,6 +65,7 @@ function firestoreText(data, keys, fallback = '') {
         client: firestoreText(data, ['clientName', 'client', 'businessName', 'companyName'], linkedClient ? linkedClient.name : clientId || 'Client not specified'),
         service: firestoreText(data, ['complianceName', 'complianceType', 'serviceName', 'service', 'filingType', 'formName'], 'Compliance record'),
         status: firestoreText(data, ['complianceStatus', 'filingStatus', 'status'], 'Unknown'),
+        paymentStatus: firestoreText(data, ['paymentStatus', 'payment_status']),
         dueDate: firestoreDateText(data, ['dueDate', 'due_date', 'deadline']),
         amount: firestoreAmount(data, ['complianceFee', 'filingFee', 'serviceFee', 'fee', 'amount', 'totalFee', 'totalAmount']),
         folder: firestoreText(data, ['documentFolderUrl', 'driveUrl', 'folderUrl'])

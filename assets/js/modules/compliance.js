@@ -3,18 +3,20 @@ function getStatusBadgeClasses(status) {
         case 'new': return 'bg-[#e8f0fe] text-[#1967d2] dark:bg-[#1a73e8]/20 dark:text-[#8ab4f8]';
         case 'quoted':
         case 'pending':
+        case 'awaiting document':
+        case 'not paid':
         case 'quote pending':
         case 'quote only':
         case 'on hold': return 'bg-[#fef7e0] text-[#b06000] dark:bg-[#fbbc04]/20 dark:text-[#fdd663]';
         case 'paid':
+        case 'completed':
         case 'active':
         case 'current': return 'bg-[#e6f4ea] text-[#137333] dark:bg-[#34a853]/20 dark:text-[#81c995]';
         case 'in progress':
-        case 'processing':
-        case 'ongoing': return 'bg-[#f3e8fd] text-[#7627bb] dark:bg-[#a142f4]/20 dark:text-[#d7aefb]';
+        case 'ongoing':
+        case 'processing': return 'bg-[#f3e8fd] text-[#7627bb] dark:bg-[#a142f4]/20 dark:text-[#d7aefb]';
         case 'filed':
         case 'complete':
-        case 'completed':
         case 'inactive':
         case 'closed': return 'bg-[#e0e3e7] text-[#1f1f1f] dark:bg-[#333537] dark:text-[#e3e3e3]';
         default: return 'bg-gray-100 text-gray-700';
@@ -53,11 +55,17 @@ function getStatusBadgeClasses(status) {
     }
 
     function getComplianceDueMeta(dueDate, status) {
-      const date = parseComplianceDueDate(dueDate);
-      if (!date) return { daysRemaining: null, tone: 'neutral', label: '', isComplete: false };
-
       const statusValue = String(status || '').toLowerCase();
       const isComplete = ['filed', 'complete', 'completed', 'closed', 'cancelled'].includes(statusValue);
+      const date = parseComplianceDueDate(dueDate);
+      if (!date) {
+        return {
+          daysRemaining: null,
+          tone: isComplete ? 'complete' : 'neutral',
+          label: isComplete ? 'Filed' : '',
+          isComplete
+        };
+      }
       const today = new Date();
       const todayStamp = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
       const dueStamp = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
@@ -69,6 +77,31 @@ function getStatusBadgeClasses(status) {
       if (daysRemaining <= 3) return { daysRemaining, tone: 'urgent', label: `Due in ${daysRemaining}d`, isComplete: false };
       if (daysRemaining <= 7) return { daysRemaining, tone: 'soon', label: `Due in ${daysRemaining}d`, isComplete: false };
       return { daysRemaining, tone: 'upcoming', label: `Upcoming · ${daysRemaining}d`, isComplete: false };
+    }
+
+    function matchesComplianceFilter(record) {
+      const status = String(record.status || '').trim().toLowerCase();
+      const paymentStatus = String(record.paymentStatus || '').trim().toLowerCase();
+      const due = getComplianceDueMeta(record.dueDate, record.status);
+
+      switch (state.statusFilter) {
+        case 'Filed':
+          return ['filed', 'complete', 'completed', 'closed'].includes(status);
+        case 'Pending':
+          return ['awaiting document', 'pending', 'new', 'quoted', 'quote pending'].includes(status);
+        case 'Due':
+          return !due.isComplete && due.daysRemaining !== null && due.daysRemaining <= 3;
+        case 'Upcoming':
+          return !due.isComplete && due.daysRemaining !== null && due.daysRemaining > 3;
+        case 'Paid':
+          return paymentStatus === 'paid' || (!paymentStatus && status === 'paid');
+        case 'Not Paid':
+          return paymentStatus === 'not paid';
+        case 'Working':
+          return ['ongoing', 'in progress', 'processing'].includes(status);
+        default:
+          return true;
+      }
     }
 
     function renderComplianceAlerts() {
@@ -135,19 +168,24 @@ function getStatusBadgeClasses(status) {
       section.classList.toggle('hidden', records === null);
       if (records === null) return;
       const filtered = records.filter(record =>
-        !search || `${record.id} ${record.client} ${record.service} ${record.status}`.toLowerCase().includes(search)
+        matchesComplianceFilter(record) &&
+        (!search || `${record.id} ${record.client} ${record.service} ${record.status} ${record.paymentStatus || ''}`.toLowerCase().includes(search))
       );
       if (!filtered.length) {
-        list.innerHTML = '<div class="bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[20px] p-4 text-sm">No Firestore compliance records were returned.</div>';
+        const message = records.length ? 'No matching Firestore compliance records.' : 'No Firestore compliance records were returned.';
+        list.innerHTML = `<div class="bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[20px] p-4 text-sm">${message}</div>`;
         return;
       }
       list.innerHTML = filtered.map(record => {
         const due = getComplianceDueMeta(record.dueDate, record.status);
         return `
         <article class="compliance-filing-card bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[22px] p-4">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
             <span class="font-mono-num text-[11px] font-medium text-[#444746] dark:text-[#c4c7c5]">${escapeHtml(record.id)}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(record.status)}">${escapeHtml(record.status)}</span>
+            <div class="flex flex-wrap items-center justify-end gap-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(record.status)}">${escapeHtml(record.status)}</span>
+              ${record.paymentStatus ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(record.paymentStatus)}">${escapeHtml(record.paymentStatus)}</span>` : ''}
+            </div>
           </div>
           <h3 class="font-display text-[16px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] leading-snug">${escapeHtml(record.client)}</h3>
           <p class="text-[13px] text-[#444746] dark:text-[#c4c7c5] mt-0.5">${escapeHtml(record.service)}</p>
@@ -216,7 +254,7 @@ function getStatusBadgeClasses(status) {
       }
 
       const filtered = state.requests.filter(r => {
-        const matchStatus = state.statusFilter === 'All' || r.status === state.statusFilter;
+        const matchStatus = matchesComplianceFilter(r);
         const matchModule = !state.moduleFilter || r.module === state.moduleFilter;
         const matchSearch = !searchVal ||
           r.client.toLowerCase().includes(searchVal) ||
@@ -239,9 +277,12 @@ function getStatusBadgeClasses(status) {
           const due = getComplianceDueMeta(r.dueDate, r.status);
           return `
           <div onclick="openRequestModal('${r.id}')" class="compliance-filing-card bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[22px] p-4 active:scale-[0.99] transition cursor-pointer">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
               <span class="font-mono-num text-[11px] font-medium text-[#444746] dark:text-[#c4c7c5]">${r.id}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(r.status)}">${r.status}</span>
+              <div class="flex flex-wrap items-center justify-end gap-1">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(r.status)}">${escapeHtml(r.status)}</span>
+                ${r.paymentStatus ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(r.paymentStatus)}">${escapeHtml(r.paymentStatus)}</span>` : ''}
+              </div>
             </div>
             <h3 class="font-display text-[16px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] leading-snug">${r.client}</h3>
             <p class="text-[13px] text-[#444746] dark:text-[#c4c7c5] mt-0.5">${r.service}</p>
