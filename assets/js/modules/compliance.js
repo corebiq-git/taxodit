@@ -110,7 +110,8 @@ function getStatusBadgeClasses(status) {
 
       const records = [
         ...state.requests,
-        ...(state.firebase.compliance || [])
+        ...(state.firebase.compliance || []),
+        ...(state.sheetSync.compliance || [])
       ];
       if (!records.length) {
         container.innerHTML = '';
@@ -160,19 +161,21 @@ function getStatusBadgeClasses(status) {
     }
 
 
-    function renderFirebaseCompliance() {
-      const section = document.getElementById('firebase-compliance-section');
-      const list = document.getElementById('firebase-compliance-list');
+    function renderReadOnlyComplianceRecords(sectionId, listId, records, isVisible, emptyMessage) {
+      const section = document.getElementById(sectionId);
+      const list = document.getElementById(listId);
       const search = (document.getElementById('request-search')?.value || '').trim().toLowerCase();
-      const records = state.firebase.compliance;
-      section.classList.toggle('hidden', records === null);
-      if (records === null) return;
+      section.classList.toggle('hidden', !isVisible);
+      if (!isVisible || records === null) {
+        list.innerHTML = '';
+        return;
+      }
       const filtered = records.filter(record =>
         matchesComplianceFilter(record) &&
         (!search || `${record.id} ${record.client} ${record.service} ${record.status} ${record.paymentStatus || ''}`.toLowerCase().includes(search))
       );
       if (!filtered.length) {
-        const message = records.length ? 'No matching Firestore compliance records.' : 'No Firestore compliance records were returned.';
+        const message = records.length ? 'No matching records.' : emptyMessage;
         list.innerHTML = `<div class="bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[20px] p-4 text-sm">${message}</div>`;
         return;
       }
@@ -202,7 +205,30 @@ function getStatusBadgeClasses(status) {
         </article>
       `;
       }).join('');
-      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderFirebaseCompliance() {
+      const records = state.firebase.compliance;
+      renderReadOnlyComplianceRecords(
+        'firebase-compliance-section',
+        'firebase-compliance-list',
+        records,
+        records !== null,
+        'No Firestore compliance records were returned.'
+      );
+    }
+
+    function renderSheetCompliance() {
+      const sync = state.sheetSync;
+      const status = document.getElementById('sheet-sync-status');
+      if (status) status.textContent = sync.statusMessage;
+      renderReadOnlyComplianceRecords(
+        'sheet-compliance-section',
+        'sheet-compliance-list',
+        sync.compliance,
+        sync.status !== 'signed-out' && sync.status !== 'idle',
+        'No compliance rows were found in Sheet1.'
+      );
     }
 
 
@@ -264,7 +290,10 @@ function getStatusBadgeClasses(status) {
       });
 
       const listEl = document.getElementById('requests-list');
-      if (filtered.length === 0) {
+      const hasRemoteRecords = (state.firebase.compliance || []).length || (state.sheetSync.compliance || []).length;
+      if (filtered.length === 0 && !state.requests.length && hasRemoteRecords) {
+        listEl.innerHTML = '';
+      } else if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="bg-white dark:bg-[#1e1f20] border border-[#e0e3e7] dark:border-[#333537] rounded-[24px] p-8 text-center">
             <i data-lucide="folder-search" class="w-8 h-8 mx-auto text-[#444746] dark:text-[#c4c7c5] mb-2"></i>
@@ -301,6 +330,7 @@ function getStatusBadgeClasses(status) {
         }).join('');
       }
       renderFirebaseCompliance();
+      renderSheetCompliance();
       renderComplianceAlerts();
       if (window.lucide) lucide.createIcons();
     }

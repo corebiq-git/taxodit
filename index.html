@@ -271,6 +271,14 @@
         <div id="status-filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
         <div id="compliance-links" class="space-y-3"></div>
+        <section id="sheet-compliance-section" class="hidden space-y-3" aria-label="Google Sheets compliance records">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-lg font-semibold">Compliance Sheet records</h2>
+            <span class="text-[11px] text-[#444746] dark:text-[#c4c7c5]">Read only</span>
+          </div>
+          <p id="sheet-sync-status" role="status" class="text-xs text-[#444746] dark:text-[#c4c7c5]"></p>
+          <div id="sheet-compliance-list" class="space-y-3"></div>
+        </section>
         <div id="compliance-alerts" class="hidden" aria-live="polite"></div>
         <section id="firebase-compliance-section" class="hidden space-y-3" aria-label="Firestore compliance records">
           <div class="flex items-center justify-between">
@@ -383,13 +391,13 @@
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btn-firebase-google-auth" type="button" onclick="toggleFirebaseGoogleAuth()" class="px-5 py-2.5 rounded-full bg-[#1a73e8] text-white text-sm font-semibold">Sign in with Google</button>
-            <button id="btn-firebase-refresh" type="button" onclick="refreshFirebaseData()" class="px-5 py-2.5 rounded-full border border-[#747775] dark:border-[#8e918f] text-sm font-semibold">Refresh Firestore data</button>
+            <button id="btn-firebase-refresh" type="button" onclick="refreshFirebaseData()" class="px-5 py-2.5 rounded-full border border-[#747775] dark:border-[#8e918f] text-sm font-semibold">Refresh connected data</button>
           </div>
-          <p class="text-xs text-[#444746] dark:text-[#c4c7c5] leading-relaxed">Firestore reads run only after Google sign-in. Configure Google as an enabled Firebase Authentication provider, authorize this app's hosting domain, and restrict Firestore rules to approved admin accounts. The credentials collection is intentionally not loaded.</p>
+          <p class="text-xs text-[#444746] dark:text-[#c4c7c5] leading-relaxed">Firestore and Compliance Sheet reads run only after Google sign-in. Configure Google as an enabled Firebase Authentication provider and restrict access to approved admin accounts. Compliance Sheet access also requires the taxoditAdmin claim. The credentials collection is intentionally not loaded.</p>
         </div>
         <div class="bg-[#fef7e0] dark:bg-[#fbbc04]/10 border border-[#fbbc04]/40 rounded-[20px] p-4 text-sm text-[#444746] dark:text-[#e3e3e3]">
-          <strong class="block mb-1">Google Sheets and Drive are links, not data sync</strong>
-          <span class="text-xs leading-relaxed">Firestore client and compliance records load as read-only snapshots after sign-in; use Refresh to reload them. Existing local filings and quotes continue to be saved in this browser. Google Sheets editing still needs Google Sheets API/OAuth integration.</span>
+          <strong class="block mb-1">Compliance Sheet sync is read-only</strong>
+          <span class="text-xs leading-relaxed">Compliance rows load through the authenticated Firebase Cloud Function after sign-in; use Refresh to reload them. Other Sheets and Drive links open Google pages but do not synchronize their data. Existing local filings and quotes continue to be saved in this browser.</span>
         </div>
         <div id="integration-status" class="space-y-3"></div>
       </section>

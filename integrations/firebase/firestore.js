@@ -80,11 +80,65 @@ function firestoreText(data, keys, fallback = '') {
       status.textContent = state.firebase.statusMessage;
       button.textContent = state.firebase.user ? 'Sign out of Firebase' : 'Sign in with Google';
       button.disabled = !state.firebase.auth;
-      refreshButton.disabled = !state.firebase.user || state.firebase.status === 'loading';
+      refreshButton.disabled = !state.firebase.user ||
+        state.firebase.status === 'loading' ||
+        state.sheetSync.status === 'loading';
       button.classList.toggle('opacity-50', button.disabled);
       button.classList.toggle('cursor-not-allowed', button.disabled);
       refreshButton.classList.toggle('opacity-50', refreshButton.disabled);
       refreshButton.classList.toggle('cursor-not-allowed', refreshButton.disabled);
+    }
+
+    async function loadComplianceSheet() {
+      const loadId = ++state.sheetSync.loadId;
+      const user = state.firebase.user;
+      if (!user) {
+        state.sheetSync.status = 'signed-out';
+        state.sheetSync.statusMessage = 'Sign in to load Compliance Sheet records.';
+        state.sheetSync.compliance = null;
+        renderRequests();
+        return;
+      }
+
+      state.sheetSync.status = 'loading';
+      state.sheetSync.statusMessage = 'Loading read-only records from the Compliance Sheet…';
+      state.sheetSync.compliance = null;
+      renderRequests();
+
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch(COMPLIANCE_SHEET_FUNCTION_URL, {
+          method: 'GET',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        let payload;
+        try {
+          payload = await response.json();
+        } catch (error) {
+          throw new Error(`Compliance sync returned invalid JSON (HTTP ${response.status}).`);
+        }
+        if (!response.ok) {
+          const errorMessage = payload && typeof payload.error === 'string'
+            ? payload.error
+            : `Compliance sync failed with HTTP ${response.status}.`;
+          throw new Error(errorMessage);
+        }
+        if (!payload || !Array.isArray(payload.records)) {
+          throw new Error('Compliance sync returned an invalid records response.');
+        }
+        if (loadId !== state.sheetSync.loadId || !state.firebase.user) return;
+
+        state.sheetSync.compliance = payload.records;
+        state.sheetSync.status = 'ready';
+        state.sheetSync.statusMessage = `Loaded ${payload.records.length} read-only Compliance Sheet record${payload.records.length === 1 ? '' : 's'}.`;
+      } catch (error) {
+        if (loadId !== state.sheetSync.loadId || !state.firebase.user) return;
+        state.sheetSync.status = 'error';
+        state.sheetSync.statusMessage = `Compliance Sheet sync failed: ${error.message}`;
+        console.error('Could not load Compliance Sheet records', error);
+      }
+      renderAll();
     }
 
     function initializeFirebase() {
@@ -112,10 +166,15 @@ function firestoreText(data, keys, fallback = '') {
             state.firebase.compliance = null;
             state.firebase.status = 'signed-out';
             state.firebase.statusMessage = 'Not signed in. Sign in with an authorized Google account to read Firestore.';
+            state.sheetSync.loadId += 1;
+            state.sheetSync.status = 'signed-out';
+            state.sheetSync.statusMessage = 'Sign in to load Compliance Sheet records.';
+            state.sheetSync.compliance = null;
             renderAll();
             return;
           }
           loadFirestoreCollections();
+          loadComplianceSheet();
         }, error => {
           state.firebase.status = 'auth-error';
           state.firebase.statusMessage = `Firebase authentication error: ${error.message}`;
@@ -174,10 +233,11 @@ function firestoreText(data, keys, fallback = '') {
 
     function refreshFirebaseData() {
       if (!state.firebase.user) {
-        showToast('Sign in with Google before refreshing Firestore');
+        showToast('Sign in with Google before refreshing connected data');
         return;
       }
       loadFirestoreCollections();
+      loadComplianceSheet();
     }
 
     async function toggleFirebaseGoogleAuth() {

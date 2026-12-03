@@ -7,3 +7,5 @@ const FIREBASE_CONFIG = {
       appId: '1:294144253040:web:852b7c378ee8049f4268b5',
       measurementId: 'G-RX05KNR8Y3'
     };
+
+    const COMPLIANCE_SHEET_FUNCTION_URL = 'https://us-central1-cmb-40001.cloudfunctions.net/listComplianceFilings';

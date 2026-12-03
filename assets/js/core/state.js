@@ -18,6 +18,12 @@
         auth: null,
         db: null,
         googleProvider: null
+      },
+      sheetSync: {
+        status: 'signed-out',
+        statusMessage: 'Sign in to load Compliance Sheet records.',
+        compliance: null,
+        loadId: 0
       }
     };
 

@@ -28,7 +28,7 @@ function renderIntegrationLinks() {
       document.getElementById('integration-status').innerHTML = [
         sheetCard('Main sheet · module form reference', 'Google Sheets link · no data sync', 'mainSheet'),
         sheetCard('Clients sheet', 'Google Sheets link · no data sync', 'clientsSheet'),
-        sheetCard('Compliance sheet', 'Google Sheets link · no data sync', 'complianceSheet'),
+        sheetCard('Compliance sheet', 'Live read-only sync after authorized sign-in', 'complianceSheet'),
         sheetCard('Credentials sheet', 'Google Sheets link · verify permissions · no data sync', 'credentialsSheet'),
         driveCard('Client Drive folder', 'Google Drive folder link', 'clientFolder'),
         driveCard('Compliance Drive folder', 'Google Drive folder link', 'complianceFolder'),

@@ -1,5 +1,5 @@
 # Google Apps Script integration
 
-The current app opens the configured Google Sheets links; it does not read or write spreadsheet data. This folder is reserved for a future Apps Script web-app adapter.
+The Compliance Sheet is read through the authenticated Firebase Cloud Function in `functions/`; this project does not expose a public Apps Script endpoint for sensitive tax data. The other configured Sheets and Drive links currently open their Google pages and do not synchronize their data.
 
-Before enabling sync, define and validate the spreadsheet schema, deploy an authenticated Apps Script endpoint, and restrict access to authorized users. Do not store service-account credentials or shared secrets in browser JavaScript.
+Keep any future Apps Script integration authenticated and restricted to approved users. Do not store service-account credentials or shared secrets in browser JavaScript.
